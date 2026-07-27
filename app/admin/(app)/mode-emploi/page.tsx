@@ -1,0 +1,124 @@
+import Link from "next/link";
+import {
+  AlertTriangle, Settings, LayoutList, Check, X, FileText, Image as ImageIcon,
+  CalendarDays, BedDouble, Star, Mail, ArrowRight,
+} from "lucide-react";
+import { getSettings } from "@/lib/data";
+
+export const dynamic = "force-dynamic";
+
+function Step({
+  n, icon, title, children, href, linkLabel,
+}: {
+  n: number; icon: React.ReactNode; title: string; children: React.ReactNode; href?: string; linkLabel?: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-line bg-kaz p-5">
+      <div className="flex items-center gap-3">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-flamboyant/10 font-display text-flamboyant">{n}</span>
+        <span className="inline-flex items-center gap-2 font-display text-lg">
+          <span className="text-lagon">{icon}</span> {title}
+        </span>
+      </div>
+      <div className="mt-3 space-y-2 text-[0.95rem] leading-relaxed text-basalte/85">{children}</div>
+      {href && (
+        <Link href={href} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-lagon hover:gap-2.5">
+          {linkLabel} <ArrowRight size={15} />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export default async function ModeEmploiPage() {
+  const s = await getSettings();
+  const notif = s.notification_email || "(non défini)";
+
+  return (
+    <div className="space-y-8">
+      <header>
+        <h1 className="font-display text-2xl md:text-3xl">Mode d'emploi</h1>
+        <p className="mt-1 text-vanille">Tout est simple. En cas de doute, revenez sur cette page.</p>
+      </header>
+
+      {/* Étape prioritaire */}
+      <div className="rounded-2xl border-2 border-flamboyant/50 bg-flamboyant/5 p-5">
+        <div className="flex items-center gap-2 font-display text-lg text-flamboyant">
+          <AlertTriangle size={22} /> À faire en tout premier
+        </div>
+        <p className="mt-2 text-[0.95rem] leading-relaxed text-basalte/90">
+          Vérifiez l'<strong>adresse e-mail qui reçoit les demandes de réservation et les messages</strong>.
+          Pour l'instant, elle est réglée sur :
+        </p>
+        <p className="my-3 rounded-xl bg-kaz px-4 py-2.5 font-medium text-basalte">{notif}</p>
+        <p className="text-[0.95rem] leading-relaxed text-basalte/90">
+          Si ce n'est pas <strong>votre</strong> adresse, changez-la tout de suite dans Paramètres, sinon vos futures
+          demandes de réservation arriveront chez quelqu'un d'autre sans que vous le sachiez.
+        </p>
+        <Link href="/admin/parametres" className="btn btn-primary mt-4">
+          <Settings size={18} /> Changer mon adresse maintenant
+        </Link>
+      </div>
+
+      <div className="space-y-4">
+        <Step n={1} icon={<LayoutList size={20} />} title="Traiter une demande de réservation" href="/admin" linkLabel="Aller aux demandes">
+          <p>Chaque nouvelle demande apparaît dans <strong>Demandes</strong> (et vous recevez un e-mail).</p>
+          <p>Sur chaque demande, deux gros boutons :</p>
+          <ul className="ml-1 space-y-1">
+            <li className="flex items-center gap-2"><Check size={16} className="text-canne" /> <strong>Accepter</strong> : le client reçoit aussitôt un e-mail de confirmation avec les dates et l'adresse.</li>
+            <li className="flex items-center gap-2"><X size={16} className="text-flamboyant" /> <strong>Refuser</strong> : le client reçoit un e-mail poli l'informant que ce n'est pas possible.</li>
+          </ul>
+          <p>Un seul geste suffit. La demande passe ensuite dans « Demandes traitées ».</p>
+          <p className="rounded-xl bg-sab px-3 py-2">
+            <strong>Réservation prise par téléphone, WhatsApp ou en direct ?</strong> En haut de la page
+            <strong> Demandes</strong>, le bouton <strong>« Ajouter une réservation »</strong> vous permet de
+            l'enregistrer vous-même : choisissez l'hébergement, les dates et le nom. Elle est aussitôt confirmée
+            et <strong>bloque les dates</strong> pour éviter tout double-booking (aucun e-mail n'est envoyé au client).
+          </p>
+        </Step>
+
+        <Step n={2} icon={<FileText size={20} />} title="Modifier un texte du site" href="/admin/contenu" linkLabel="Modifier les textes">
+          <p>Dans <strong>Textes du site</strong>, chaque bloc de texte a son cadre. Modifiez ce que vous voulez, puis
+          appuyez sur <strong>Enregistrer</strong>. Le site se met à jour tout seul.</p>
+          <p>Vous pouvez aussi y ajouter ou modifier les questions/réponses de la FAQ.</p>
+        </Step>
+
+        <Step n={3} icon={<ImageIcon size={20} />} title="Changer une photo" href="/admin/photos" linkLabel="Gérer les photos">
+          <p>Dans <strong>Photos</strong>, choisissez l'emplacement (photo principale, chambre…) et appuyez sur
+          <strong> Ajouter</strong>.</p>
+          <p>Importez n'importe quelle photo depuis votre téléphone : un cadre s'affiche et vous <strong>zoomez / déplacez</strong> l'image pour bien la cadrer. Le bon format est imposé automatiquement, vous ne pouvez pas vous tromper.</p>
+          <p>Ajoutez une petite <strong>description</strong> de la photo (utile pour Google), puis validez.</p>
+          <p className="rounded-xl bg-sab px-3 py-2">
+            <strong>Retirer une photo sans la perdre :</strong> le bouton « Retirer du site » ne supprime pas la
+            photo, il l'envoie dans la <strong>Bibliothèque</strong> (dans le menu). Vous pourrez l'y
+            <strong> réutiliser</strong> plus tard sur n'importe quel emplacement, ou la supprimer définitivement.
+          </p>
+        </Step>
+
+        <Step n={4} icon={<CalendarDays size={20} />} title="Bloquer des dates" href="/admin/calendrier" linkLabel="Ouvrir le calendrier">
+          <p>Dans <strong>Calendrier</strong>, vous voyez la disponibilité de chaque hébergement.</p>
+          <p>Pour rendre des nuits indisponibles (travaux, congés), remplissez « Bloquer des dates » : choisissez l'hébergement (ou toute l'auberge), la première et la dernière nuit, puis validez.</p>
+        </Step>
+
+        <Step n={5} icon={<BedDouble size={20} />} title="Modifier les tarifs et les chambres" href="/admin/chambres" linkLabel="Modifier les chambres">
+          <p>Dans <strong>Chambres &amp; tarifs</strong>, touchez une chambre pour l'ouvrir. Vous pouvez changer son nom,
+          sa description, ses tarifs, le nombre de lits du dortoir, etc. Enregistrez et c'est en ligne.</p>
+        </Step>
+
+        <Step n={6} icon={<Star size={20} />} title="Gérer les avis" href="/admin/avis" linkLabel="Gérer les avis">
+          <p>Dans <strong>Avis</strong>, ajoutez de nouveaux avis clients, modifiez-les ou masquez-les. Les notes
+          globales (Google, Tripadvisor) se changent dans Paramètres.</p>
+        </Step>
+
+        <Step n={7} icon={<Mail size={20} />} title="Répondre aux messages" href="/admin/messages" linkLabel="Voir les messages">
+          <p>Les messages du formulaire de contact arrivent dans <strong>Messages</strong> (et par e-mail). Appuyez sur
+          <strong> Répondre</strong> pour répondre directement depuis votre boîte mail.</p>
+        </Step>
+      </div>
+
+      <p className="rounded-xl bg-sab p-4 text-center text-sm text-vanille">
+        Une question qui n'est pas ici ? Notez-la, on la verra ensemble.
+      </p>
+    </div>
+  );
+}
