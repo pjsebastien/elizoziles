@@ -12,11 +12,30 @@ export interface RoomChoice {
   maxGuests: number;
 }
 
-export function ManualReservationForm({ rooms }: { rooms: RoomChoice[] }) {
-  const [open, setOpen] = useState(false);
+export interface ReservationPrefill {
+  roomSlug?: string;
+  checkIn?: string;
+  checkOut?: string;
+}
+
+export function ManualReservationForm({
+  rooms,
+  prefill,
+  onClose,
+}: {
+  rooms: RoomChoice[];
+  prefill?: ReservationPrefill | null;
+  onClose?: () => void;
+}) {
+  const [open, setOpen] = useState(Boolean(prefill));
   const [state, action, pending] = useActionState<SaveState, FormData>(addManualReservation, {});
   const today = todayISO();
-  const [checkIn, setCheckIn] = useState("");
+  const [checkIn, setCheckIn] = useState(prefill?.checkIn ?? "");
+
+  const close = () => {
+    setOpen(false);
+    onClose?.();
+  };
 
   if (!open) {
     return (
@@ -30,7 +49,7 @@ export function ManualReservationForm({ rooms }: { rooms: RoomChoice[] }) {
     <div className="rounded-2xl border border-line bg-kaz p-5">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="font-display text-lg">Ajouter une réservation</h2>
-        <button onClick={() => setOpen(false)} className="rounded-full p-1 hover:bg-sab" aria-label="Fermer">
+        <button onClick={close} className="rounded-full p-1 hover:bg-sab" aria-label="Fermer">
           <X size={18} />
         </button>
       </div>
@@ -42,7 +61,7 @@ export function ManualReservationForm({ rooms }: { rooms: RoomChoice[] }) {
       <form action={action} className="space-y-4">
         <label className="block">
           <span className="label">Hébergement</span>
-          <select name="roomSlug" required className="select">
+          <select name="roomSlug" required defaultValue={prefill?.roomSlug} className="select">
             {rooms.map((r) => <option key={r.slug} value={r.slug}>{r.name}</option>)}
           </select>
         </label>
@@ -54,7 +73,7 @@ export function ManualReservationForm({ rooms }: { rooms: RoomChoice[] }) {
           </label>
           <label className="block">
             <span className="label">Départ</span>
-            <input name="checkOut" type="date" min={checkIn ? addDaysISO(checkIn, 1) : addDaysISO(today, 1)} required className="input" />
+            <input name="checkOut" type="date" min={checkIn ? addDaysISO(checkIn, 1) : addDaysISO(today, 1)} defaultValue={prefill?.checkOut} required className="input" />
           </label>
           <label className="block">
             <span className="label">Prénom</span>
@@ -95,7 +114,7 @@ export function ManualReservationForm({ rooms }: { rooms: RoomChoice[] }) {
         )}
 
         <div className="flex gap-3">
-          <button type="button" onClick={() => setOpen(false)} className="btn btn-ghost">Fermer</button>
+          <button type="button" onClick={close} className="btn btn-ghost">Fermer</button>
           <button type="submit" disabled={pending} className="btn btn-primary flex-1">
             {pending ? <Loader2 size={18} className="animate-spin" /> : <Plus size={18} />} Enregistrer
           </button>

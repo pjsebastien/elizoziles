@@ -25,10 +25,11 @@ export default async function CalendrierPage() {
         bookings,
         blocks
       );
-      return { id: room.id, name: room.name, kind: room.kind, occ };
+      return { id: room.id, slug: room.slug, name: room.name, kind: room.kind, occ };
     })
   );
 
+  const roomChoices = rooms.map((r) => ({ slug: r.slug, name: r.name, subtitle: r.subtitle, maxGuests: r.maxGuests }));
   const allBlocks = await getAllBlocks();
   const roomName = (id: number | null) => (id ? rooms.find((r) => r.id === id)?.name ?? "Chambre" : "Toute l'auberge");
 
@@ -39,7 +40,7 @@ export default async function CalendrierPage() {
         <p className="mt-1 text-vanille">Disponibilité par hébergement sur les 3 prochains mois.</p>
       </header>
 
-      <AvailabilityBoard rooms={data} />
+      <AvailabilityBoard rooms={data} roomChoices={roomChoices} />
 
       <div>
         <h2 className="mb-1 font-display text-xl">Bloquer des dates</h2>

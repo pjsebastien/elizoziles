@@ -1,11 +1,24 @@
 import Link from "next/link";
 import {
   AlertTriangle, Settings, LayoutList, Check, X, FileText, Image as ImageIcon,
-  CalendarDays, BedDouble, Star, Mail, ArrowRight,
+  CalendarDays, CalendarCheck, BedDouble, Star, Mail, ClipboardList, ArrowRight, ListOrdered,
 } from "lucide-react";
 import { getSettings } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
+
+// Sommaire : titres synchronisés avec les <Step> ci-dessous.
+const SUMMARY = [
+  "Traiter une demande de réservation",
+  "Voir les disponibilités et ajouter une réservation",
+  "Bloquer des dates",
+  "Modifier un texte du site",
+  "Changer une photo",
+  "Modifier les tarifs et les chambres",
+  "Gérer les avis",
+  "Répondre aux messages",
+  "Noter une remarque",
+];
 
 function Step({
   n, icon, title, children, href, linkLabel,
@@ -13,7 +26,7 @@ function Step({
   n: number; icon: React.ReactNode; title: string; children: React.ReactNode; href?: string; linkLabel?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-line bg-kaz p-5">
+    <div id={`etape-${n}`} className="scroll-mt-24 rounded-2xl border border-line bg-kaz p-5">
       <div className="flex items-center gap-3">
         <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-flamboyant/10 font-display text-flamboyant">{n}</span>
         <span className="inline-flex items-center gap-2 font-display text-lg">
@@ -60,6 +73,22 @@ export default async function ModeEmploiPage() {
         </Link>
       </div>
 
+      {/* Sommaire */}
+      <nav className="rounded-2xl border border-line bg-kaz p-5">
+        <div className="flex items-center gap-2 font-display text-lg">
+          <ListOrdered size={20} className="text-lagon" /> Sommaire
+        </div>
+        <ol className="mt-3 space-y-1.5">
+          {SUMMARY.map((title, i) => (
+            <li key={i}>
+              <Link href={`#etape-${i + 1}`} className="inline-flex items-baseline gap-2 text-[0.95rem] text-basalte/85 hover:text-lagon">
+                <span className="font-display text-sm text-flamboyant">{i + 1}.</span> {title}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
       <div className="space-y-4">
         <Step n={1} icon={<LayoutList size={20} />} title="Traiter une demande de réservation" href="/admin" linkLabel="Aller aux demandes">
           <p>Chaque nouvelle demande apparaît dans <strong>Demandes</strong> (et vous recevez un e-mail).</p>
@@ -74,16 +103,40 @@ export default async function ModeEmploiPage() {
             <strong> Demandes</strong>, le bouton <strong>« Ajouter une réservation »</strong> vous permet de
             l'enregistrer vous-même : choisissez l'hébergement, les dates et le nom. Elle est aussitôt confirmée
             et <strong>bloque les dates</strong> pour éviter tout double-booking (aucun e-mail n'est envoyé au client).
+            Vous pouvez aussi l'ajouter depuis le Calendrier (voir l'étape suivante).
           </p>
         </Step>
 
-        <Step n={2} icon={<FileText size={20} />} title="Modifier un texte du site" href="/admin/contenu" linkLabel="Modifier les textes">
+        <Step n={2} icon={<CalendarCheck size={20} />} title="Voir les disponibilités et ajouter une réservation" href="/admin/calendrier" linkLabel="Ouvrir le calendrier">
+          <p>Dans <strong>Calendrier</strong>, vous voyez tout ce qui est libre ou occupé, sur les 3 prochains mois.</p>
+          <p><strong>Vérifier une date :</strong> choisissez une arrivée et un départ. Pour chaque hébergement, vous voyez d'un coup d'œil s'il est libre ou complet.</p>
+          <p className="rounded-xl bg-sab px-3 py-2">
+            Dès qu'un hébergement est libre sur ces dates, un bouton <strong>« Ajouter »</strong> apparaît à côté :
+            il ouvre le formulaire <strong>déjà pré-rempli</strong> avec le bon hébergement et les bonnes dates. Il ne
+            vous reste qu'à mettre le nom et à enregistrer.
+          </p>
+          <p><strong>La vue d'ensemble (calendrier du mois) :</strong> chaque jour a une couleur.</p>
+          <ul className="ml-1 space-y-1">
+            <li className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded bg-canne/25" /> Libre</li>
+            <li className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded bg-frangipani/70" /> Dortoir partiellement occupé</li>
+            <li className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded bg-flamboyant" /> Complet / occupé</li>
+            <li className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded bg-basalte" /> Bloqué</li>
+          </ul>
+          <p>Pour le <strong>dortoir</strong>, comme il y a plusieurs lits, chaque jour affiche le nombre de <strong>lits occupés sur le total</strong> (par exemple <strong>2/6</strong>). Touchez un jour pour voir le détail.</p>
+        </Step>
+
+        <Step n={3} icon={<CalendarDays size={20} />} title="Bloquer des dates" href="/admin/calendrier" linkLabel="Ouvrir le calendrier">
+          <p>Toujours dans <strong>Calendrier</strong>, la partie « Bloquer des dates » rend des nuits indisponibles (travaux, congés).</p>
+          <p>Choisissez l'hébergement (ou toute l'auberge), la première et la dernière nuit, puis validez. Ces nuits n'apparaîtront plus à la réservation. Vous pourrez les débloquer quand vous voulez.</p>
+        </Step>
+
+        <Step n={4} icon={<FileText size={20} />} title="Modifier un texte du site" href="/admin/contenu" linkLabel="Modifier les textes">
           <p>Dans <strong>Textes du site</strong>, chaque bloc de texte a son cadre. Modifiez ce que vous voulez, puis
           appuyez sur <strong>Enregistrer</strong>. Le site se met à jour tout seul.</p>
           <p>Vous pouvez aussi y ajouter ou modifier les questions/réponses de la FAQ.</p>
         </Step>
 
-        <Step n={3} icon={<ImageIcon size={20} />} title="Changer une photo" href="/admin/photos" linkLabel="Gérer les photos">
+        <Step n={5} icon={<ImageIcon size={20} />} title="Changer une photo" href="/admin/photos" linkLabel="Gérer les photos">
           <p>Dans <strong>Photos</strong>, choisissez l'emplacement (photo principale, chambre…) et appuyez sur
           <strong> Ajouter</strong>.</p>
           <p>Importez n'importe quelle photo depuis votre téléphone : un cadre s'affiche et vous <strong>zoomez / déplacez</strong> l'image pour bien la cadrer. Le bon format est imposé automatiquement, vous ne pouvez pas vous tromper.</p>
@@ -95,29 +148,29 @@ export default async function ModeEmploiPage() {
           </p>
         </Step>
 
-        <Step n={4} icon={<CalendarDays size={20} />} title="Bloquer des dates" href="/admin/calendrier" linkLabel="Ouvrir le calendrier">
-          <p>Dans <strong>Calendrier</strong>, vous voyez la disponibilité de chaque hébergement.</p>
-          <p>Pour rendre des nuits indisponibles (travaux, congés), remplissez « Bloquer des dates » : choisissez l'hébergement (ou toute l'auberge), la première et la dernière nuit, puis validez.</p>
-        </Step>
-
-        <Step n={5} icon={<BedDouble size={20} />} title="Modifier les tarifs et les chambres" href="/admin/chambres" linkLabel="Modifier les chambres">
+        <Step n={6} icon={<BedDouble size={20} />} title="Modifier les tarifs et les chambres" href="/admin/chambres" linkLabel="Modifier les chambres">
           <p>Dans <strong>Chambres &amp; tarifs</strong>, touchez une chambre pour l'ouvrir. Vous pouvez changer son nom,
           sa description, ses tarifs, le nombre de lits du dortoir, etc. Enregistrez et c'est en ligne.</p>
         </Step>
 
-        <Step n={6} icon={<Star size={20} />} title="Gérer les avis" href="/admin/avis" linkLabel="Gérer les avis">
+        <Step n={7} icon={<Star size={20} />} title="Gérer les avis" href="/admin/avis" linkLabel="Gérer les avis">
           <p>Dans <strong>Avis</strong>, ajoutez de nouveaux avis clients, modifiez-les ou masquez-les. Les notes
           globales (Google, Tripadvisor) se changent dans Paramètres.</p>
         </Step>
 
-        <Step n={7} icon={<Mail size={20} />} title="Répondre aux messages" href="/admin/messages" linkLabel="Voir les messages">
+        <Step n={8} icon={<Mail size={20} />} title="Répondre aux messages" href="/admin/messages" linkLabel="Voir les messages">
           <p>Les messages du formulaire de contact arrivent dans <strong>Messages</strong> (et par e-mail). Appuyez sur
           <strong> Répondre</strong> pour répondre directement depuis votre boîte mail.</p>
+        </Step>
+
+        <Step n={9} icon={<ClipboardList size={20} />} title="Noter une remarque" href="/admin/remarques" linkLabel="Ouvrir les remarques">
+          <p>Un souci sur le site, une idée, quelque chose à corriger ? Notez-le dans <strong>Remarques</strong>.</p>
+          <p>Vos remarques restent enregistrées là, bien au calme, pour qu'on les voie et qu'on les traite ensemble sans rien oublier.</p>
         </Step>
       </div>
 
       <p className="rounded-xl bg-sab p-4 text-center text-sm text-vanille">
-        Une question qui n'est pas ici ? Notez-la, on la verra ensemble.
+        Une question qui n'est pas ici ? Notez-la dans Remarques, on la verra ensemble.
       </p>
     </div>
   );
