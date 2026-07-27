@@ -12,6 +12,7 @@ import { reservationSchema } from "@/lib/validation";
 import { diffNights, todayISO } from "@/lib/dates";
 import {
   sendEmail,
+  parseRecipients,
   hostInfoFromSettings,
   emailOwnerNewRequest,
   emailGuestReceived,
@@ -124,7 +125,7 @@ export async function submitReservation(
     const settings = await getSettings();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
     const host = hostInfoFromSettings(settings, siteUrl);
-    const notifTo = settings.notification_email || process.env.DEFAULT_NOTIFICATION_EMAIL || "";
+    const notifList = parseRecipients(settings.notification_email || process.env.DEFAULT_NOTIFICATION_EMAIL || "");
 
     const req: ReqInfo = {
       firstName: d.firstName,
@@ -143,8 +144,8 @@ export async function submitReservation(
     const guest = emailGuestReceived(req, host);
 
     await Promise.allSettled([
-      notifTo
-        ? sendEmail({ to: notifTo, subject: owner.subject, html: owner.html, text: owner.text, replyTo: d.email })
+      notifList.length
+        ? sendEmail({ to: notifList, subject: owner.subject, html: owner.html, text: owner.text, replyTo: d.email })
         : Promise.resolve(),
       sendEmail({ to: d.email, subject: guest.subject, html: guest.html, text: guest.text }),
     ]);

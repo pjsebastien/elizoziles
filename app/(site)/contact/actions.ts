@@ -3,7 +3,7 @@
 import { getDb, contactMessages } from "@/lib/db";
 import { getSettings } from "@/lib/data";
 import { contactSchema } from "@/lib/validation";
-import { sendEmail, hostInfoFromSettings, emailContactToOwner } from "@/lib/email";
+import { sendEmail, parseRecipients, hostInfoFromSettings, emailContactToOwner } from "@/lib/email";
 
 export type ContactState = { status: "idle" | "success" | "error"; message?: string };
 
@@ -38,8 +38,8 @@ export async function submitContact(
     const settings = await getSettings();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
     const host = hostInfoFromSettings(settings, siteUrl);
-    const to = settings.notification_email || process.env.DEFAULT_NOTIFICATION_EMAIL || "";
-    if (to) {
+    const to = parseRecipients(settings.notification_email || process.env.DEFAULT_NOTIFICATION_EMAIL || "");
+    if (to.length) {
       const mail = emailContactToOwner({ name, email, message }, host);
       await sendEmail({ to, subject: mail.subject, html: mail.html, text: mail.text, replyTo: email });
     }

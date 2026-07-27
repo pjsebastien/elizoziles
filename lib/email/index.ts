@@ -72,6 +72,14 @@ export async function sendEmail(args: SendArgs): Promise<SendResult> {
   }
 }
 
+/** Transforme "a@x.com, b@y.com ; c@z.com" en ["a@x.com","b@y.com","c@z.com"]. */
+export function parseRecipients(value: string): string[] {
+  return (value || "")
+    .split(/[,;\n]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 /** Construit les infos de l'hôte à partir des réglages (table settings). */
 export function hostInfoFromSettings(
   s: Record<string, string>,

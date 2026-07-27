@@ -40,9 +40,17 @@ export function SettingsForm({ s }: { s: Record<string, string> }) {
         <h2 className="font-display text-lg text-flamboyant">Adresse qui reçoit les demandes</h2>
         <p className="mb-3 mt-1 text-sm text-vanille">
           Les e-mails de nouvelles réservations et de contact arrivent à cette adresse.{" "}
-          <strong className="text-basalte">Mettez votre propre adresse ici.</strong>
+          <strong className="text-basalte">Mettez votre propre adresse ici.</strong> Vous pouvez en indiquer
+          plusieurs, séparées par une virgule.
         </p>
-        <input name="notification_email" type="email" required defaultValue={s.notification_email} className="input" />
+        <input
+          name="notification_email"
+          type="text"
+          required
+          defaultValue={s.notification_email}
+          placeholder="vous@exemple.com, autre@exemple.com"
+          className="input"
+        />
       </section>
 
       <Section title="Coordonnées" desc="Affichées sur le site.">

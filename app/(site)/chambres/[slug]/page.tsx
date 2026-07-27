@@ -4,8 +4,13 @@ import { getRoomBySlug, getRoomPhotos, getActiveRooms } from "@/lib/data";
 import { RoomDetail } from "@/components/RoomDetail";
 
 export async function generateStaticParams() {
-  const rooms = await getActiveRooms();
-  return rooms.filter((r) => r.kind !== "dortoir").map((r) => ({ slug: r.slug }));
+  try {
+    const rooms = await getActiveRooms();
+    return rooms.filter((r) => r.kind !== "dortoir").map((r) => ({ slug: r.slug }));
+  } catch {
+    // Si la base n'est pas joignable au build, on génère les pages à la demande.
+    return [];
+  }
 }
 
 export async function generateMetadata({
