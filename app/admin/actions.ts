@@ -40,13 +40,14 @@ function toReqInfo(r: Awaited<ReturnType<typeof getReservationById>>): ReqInfo {
 
 async function sendGuestEmail(
   r: NonNullable<Awaited<ReturnType<typeof getReservationById>>>,
-  status: "accepted" | "refused"
+  status: "accepted" | "refused",
+  reason?: string
 ) {
   if (!r.email) return; // réservation manuelle sans e-mail : rien à envoyer
   try {
     const settings = await getSettings();
     const host = hostInfoFromSettings(settings, process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000");
-    const mail = status === "accepted" ? emailGuestAccepted(toReqInfo(r), host) : emailGuestRefused(toReqInfo(r), host);
+    const mail = status === "accepted" ? emailGuestAccepted(toReqInfo(r), host) : emailGuestRefused(toReqInfo(r), host, reason);
     // Si le client répond, sa réponse arrive sur l'adresse publique (Gmail d'Elise), pas sur l'adresse d'envoi technique.
     await sendEmail({ to: r.email, subject: mail.subject, html: mail.html, text: mail.text, replyTo: host.emailPublic });
   } catch {
@@ -90,10 +91,14 @@ export async function acceptReservation(_prev: SaveState, formData: FormData): P
 export async function refuseReservation(formData: FormData) {
   await ensureAdmin();
   const id = Number(formData.get("id"));
+  const reason = String(formData.get("reason") || "").trim();
   const r = await getReservationById(id);
   if (!r) return;
-  await getDb().update(reservationRequests).set({ status: "refused" }).where(eq(reservationRequests.id, id));
-  await sendGuestEmail(r, "refused");
+  await getDb()
+    .update(reservationRequests)
+    .set({ status: "refused", adminNote: reason || r.adminNote })
+    .where(eq(reservationRequests.id, id));
+  await sendGuestEmail(r, "refused", reason);
   revalidatePath("/admin");
 }
 

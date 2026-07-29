@@ -135,16 +135,20 @@ export function emailGuestAccepted(req: ReqInfo, host: HostInfo) {
 }
 
 /** Refus poli au client. */
-export function emailGuestRefused(req: ReqInfo, host: HostInfo) {
+export function emailGuestRefused(req: ReqInfo, host: HostInfo, reason?: string) {
+  const r = reason?.trim();
+  const reasonHtml = r ? `<p ${P}>${esc(r)}</p>` : "";
+  const reasonText = r ? `\n${r}` : "";
   const body = `
     <p ${P}>Bonjour ${esc(req.firstName)},</p>
     <p ${P}>Merci de l'intérêt que vous portez à notre auberge. Malheureusement, nous ne pouvons pas donner suite à votre demande pour les dates du <strong>${formatDateFr(req.checkIn)}</strong> au <strong>${formatDateFr(req.checkOut)}</strong> (${esc(req.roomLabel)}).</p>
+    ${reasonHtml}
     <p ${P}>N'hésitez pas à retenter avec d'autres dates&nbsp;: ce sera avec plaisir de vous accueillir une prochaine fois. Vous pouvez aussi nous appeler au ${esc(host.phoneMobile)} pour trouver une solution.</p>
     <p ${P}>Bien à vous,<br><span style="color:#6e5d46;">Elise, Éliz'O Z'Îles</span></p>`;
   return {
     subject: "À propos de votre demande, Éliz'O Z'Îles",
     html: wrap("Votre demande de réservation", body, host),
-    text: `Bonjour ${req.firstName},\nMerci de votre interet. Malheureusement nous ne pouvons pas donner suite a votre demande pour les dates du ${req.checkIn} au ${req.checkOut} (${req.roomLabel}).\nN'hesitez pas a retenter avec d'autres dates, ou a nous appeler au ${host.phoneMobile}.\nBien a vous, Elise - Eliz'O Z'Iles`,
+    text: `Bonjour ${req.firstName},\nMerci de votre interet. Malheureusement nous ne pouvons pas donner suite a votre demande pour les dates du ${req.checkIn} au ${req.checkOut} (${req.roomLabel}).${reasonText}\nN'hesitez pas a retenter avec d'autres dates, ou a nous appeler au ${host.phoneMobile}.\nBien a vous, Elise - Eliz'O Z'Iles`,
   };
 }
 

@@ -9,7 +9,8 @@ import { SubmitButton } from "./SubmitButton";
 import type { Photo, Room } from "@/lib/db/schema";
 
 const SLOTS: (Slot & { key: string; single?: boolean })[] = [
-  { key: "hero", label: "Photo principale (en haut de l'accueil)", category: "hero", aspect: 16 / 9, targetWidth: 1920, single: true },
+  { key: "hero", label: "Photo principale accueil (ordinateur)", category: "hero", aspect: 16 / 9, targetWidth: 1920, single: true },
+  { key: "hero_mobile", label: "Photo d'accueil - version mobile (facultatif)", category: "hero_mobile", aspect: 4 / 5, targetWidth: 1080, single: true },
   { key: "gallery", label: "La maison (galerie d'accueil)", category: "gallery", aspect: 4 / 3, targetWidth: 1400 },
   { key: "life", label: "La vie à l'auberge", category: "life", aspect: 4 / 3, targetWidth: 1400, single: true },
   { key: "intro", label: "Section esprit backpacker (plaque)", category: "intro", aspect: 3 / 4, targetWidth: 900, single: true },

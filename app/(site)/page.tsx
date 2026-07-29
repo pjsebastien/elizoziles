@@ -53,6 +53,7 @@ export default async function HomePage() {
   ]);
 
   const heroPhoto = photos.find((p) => p.category === "hero");
+  const heroPhotoMobile = photos.find((p) => p.category === "hero_mobile");
   const housePhotos = photos.filter((p) => p.category === "gallery").slice(0, 5);
   const lifePhoto = photos.find((p) => p.category === "life");
   const introPhoto = photos.find((p) => p.category === "intro");
@@ -121,15 +122,27 @@ export default async function HomePage() {
       {faqLd && <JsonLd data={faqLd} />}
       {/* ===================== HERO ===================== */}
       <section className="relative flex min-h-[82svh] items-center overflow-hidden">
-        {heroPhoto ? (
-          <SmartImage
-            src={heroPhoto.url}
-            alt={heroPhoto.alt || "La terrasse de l'auberge Éliz'O Z'Îles avec vue sur l'océan Indien"}
-            fill
-            priority
-            sizes="100vw"
-            className="animate-ken-burns"
-          />
+        {heroPhoto || heroPhotoMobile ? (
+          <>
+            {/* Mobile : version dédiée si elle existe, sinon la photo principale */}
+            <SmartImage
+              src={(heroPhotoMobile || heroPhoto)?.url}
+              alt={(heroPhotoMobile || heroPhoto)?.alt || "La terrasse de l'auberge Éliz'O Z'Îles avec vue sur l'océan Indien"}
+              fill
+              priority
+              sizes="100vw"
+              className="animate-ken-burns md:hidden"
+            />
+            {/* Ordinateur : photo principale (repli sur la version mobile si besoin) */}
+            <SmartImage
+              src={(heroPhoto || heroPhotoMobile)?.url}
+              alt={(heroPhoto || heroPhotoMobile)?.alt || "La terrasse de l'auberge Éliz'O Z'Îles avec vue sur l'océan Indien"}
+              fill
+              priority
+              sizes="100vw"
+              className="animate-ken-burns hidden md:block"
+            />
+          </>
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-[#173a34] via-[#1c5049] to-[#0e6b63]" />
         )}

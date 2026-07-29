@@ -96,7 +96,7 @@ export default async function ModeEmploiPage() {
           <p>Sur chaque demande, deux gros boutons :</p>
           <ul className="ml-1 space-y-1">
             <li className="flex items-center gap-2"><Check size={16} className="text-canne" /> <strong>Accepter</strong> : le client reçoit aussitôt un e-mail de confirmation avec les dates et l'adresse.</li>
-            <li className="flex items-center gap-2"><X size={16} className="text-flamboyant" /> <strong>Refuser</strong> : le client reçoit un e-mail poli l'informant que ce n'est pas possible.</li>
+            <li className="flex items-start gap-2"><X size={16} className="mt-0.5 shrink-0 text-flamboyant" /> <strong>Refuser</strong> : vous pouvez ajouter un petit mot d'explication (facultatif), puis le client reçoit un e-mail poli l'informant que ce n'est pas possible.</li>
           </ul>
           <p>Un seul geste suffit. La demande passe ensuite dans « Demandes traitées ».</p>
           <p className="rounded-xl bg-sab px-3 py-2">
@@ -142,6 +142,11 @@ export default async function ModeEmploiPage() {
           <strong> Ajouter</strong>.</p>
           <p>Importez n'importe quelle photo depuis votre téléphone : un cadre s'affiche et vous <strong>zoomez / déplacez</strong> l'image pour bien la cadrer. Le bon format est imposé automatiquement, vous ne pouvez pas vous tromper.</p>
           <p>Ajoutez une petite <strong>description</strong> de la photo (utile pour Google), puis validez.</p>
+          <p className="rounded-xl bg-sab px-3 py-2">
+            <strong>Photo d'accueil sur mobile :</strong> l'emplacement <strong>« Photo d'accueil - version mobile »</strong> permet
+            de mettre une photo cadrée verticalement, plus jolie sur les téléphones. Si vous n'en mettez pas, c'est la photo
+            d'accueil principale (ordinateur) qui s'affiche partout.
+          </p>
           <p className="rounded-xl bg-sab px-3 py-2">
             <strong>Retirer une photo sans la perdre :</strong> le bouton « Retirer du site » ne supprime pas la
             photo, il l'envoie dans la <strong>Bibliothèque</strong> (dans le menu). Vous pourrez l'y

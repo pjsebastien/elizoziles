@@ -13,9 +13,9 @@ export async function submitContact(
 ): Promise<ContactState> {
   // Anti-robots : champ piège rempli => on renvoie un faux succès (silencieux).
   if ((formData.get("website") as string)?.length) return { status: "success" };
-  // Piège temporel : un envoi en moins de 2,5 s = robot.
+  // Piège temporel : un envoi en moins de 1,5 s = robot.
   const ts = Number(formData.get("ts"));
-  if (ts && Date.now() - ts < 2500) return { status: "success" };
+  if (ts && Date.now() - ts < 1500) return { status: "success" };
 
   const parsed = contactSchema.safeParse({
     name: formData.get("name"),
