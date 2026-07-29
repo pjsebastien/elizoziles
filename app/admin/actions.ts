@@ -47,7 +47,8 @@ async function sendGuestEmail(
     const settings = await getSettings();
     const host = hostInfoFromSettings(settings, process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000");
     const mail = status === "accepted" ? emailGuestAccepted(toReqInfo(r), host) : emailGuestRefused(toReqInfo(r), host);
-    await sendEmail({ to: r.email, subject: mail.subject, html: mail.html, text: mail.text });
+    // Si le client répond, sa réponse arrive sur l'adresse publique (Gmail d'Elise), pas sur l'adresse d'envoi technique.
+    await sendEmail({ to: r.email, subject: mail.subject, html: mail.html, text: mail.text, replyTo: host.emailPublic });
   } catch {
     /* l'e-mail ne doit pas bloquer l'action */
   }

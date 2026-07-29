@@ -50,11 +50,14 @@ export async function sendEmail(args: SendArgs): Promise<SendResult> {
     return { ok: true, outbox: true };
   }
 
+  // Copie cachée optionnelle (surveillance) : EMAIL_BCC="a@x.com, b@y.com". Vide = désactivé.
+  const bcc = parseRecipients(process.env.EMAIL_BCC || "");
   try {
     const resend = new Resend(key);
     const { data, error } = await resend.emails.send({
       from,
       to: Array.isArray(args.to) ? args.to : [args.to],
+      bcc: bcc.length ? bcc : undefined,
       subject: args.subject,
       html: args.html,
       text: args.text,

@@ -147,7 +147,7 @@ export async function submitReservation(
       notifList.length
         ? sendEmail({ to: notifList, subject: owner.subject, html: owner.html, text: owner.text, replyTo: d.email })
         : Promise.resolve(),
-      sendEmail({ to: d.email, subject: guest.subject, html: guest.html, text: guest.text }),
+      sendEmail({ to: d.email, subject: guest.subject, html: guest.html, text: guest.text, replyTo: host.emailPublic }),
     ]);
   } catch {
     /* les e-mails ne doivent jamais faire échouer la demande */
