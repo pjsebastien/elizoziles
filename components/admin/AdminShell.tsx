@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   Menu, X, LayoutList, CalendarDays, BedDouble, Image as ImageIcon, Images,
-  FileText, Star, Mail, Settings, BookOpen, StickyNote, LogOut,
+  FileText, Star, Mail, Settings, BookOpen, StickyNote, LogOut, ExternalLink,
 } from "lucide-react";
 import { logout } from "@/app/admin/actions";
 import { cn } from "@/lib/utils";
@@ -72,6 +72,13 @@ export function AdminShell({
           </Link>
         );
       })}
+      <Link
+        href="/"
+        target="_blank"
+        className="flex items-center gap-3 rounded-xl px-3 py-3 text-[0.95rem] font-medium text-lagon transition-colors hover:bg-sab"
+      >
+        <ExternalLink size={20} className="shrink-0" /> Voir le site
+      </Link>
       <form action={logout}>
         <button type="submit" className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-[0.95rem] font-medium text-basalte hover:bg-sab">
           <LogOut size={20} className="shrink-0" /> Déconnexion

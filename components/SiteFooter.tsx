@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, Mail, Lock } from "lucide-react";
 import { getSettings, getContent } from "@/lib/data";
 import { Lambrequin } from "./Lambrequin";
 import { FacebookIcon, InstagramIcon } from "./SocialIcons";
@@ -101,6 +101,13 @@ export async function SiteFooter() {
         <div className="mt-14 border-t border-white/10 pt-6 text-xs text-[#f3eadb]/50 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <span>© {year} Éliz'O Z'Îles. Tous droits réservés.</span>
           <span>Case créole face à l'océan Indien · La Réunion 🌺</span>
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1 text-[#f3eadb]/40 transition-colors hover:text-frangipani"
+            aria-label="Espace de gestion"
+          >
+            <Lock size={12} /> Gestion
+          </Link>
         </div>
       </div>
     </footer>
