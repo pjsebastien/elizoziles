@@ -42,6 +42,8 @@ export function ReservationForm({ rooms, initial, phone }: Props) {
   const [adults, setAdults] = useState(initial.adults || 1);
   const [children, setChildren] = useState(initial.children || 0);
   const [avail, setAvail] = useState<Avail>({ status: "idle" });
+  const [ts, setTs] = useState(0);
+  useEffect(() => setTs(Date.now()), []);
 
   const [state, formAction, pending] = useActionState<ReservationState, FormData>(
     submitReservation,
@@ -112,8 +114,9 @@ export function ReservationForm({ rooms, initial, phone }: Props) {
 
   return (
     <form action={formAction} className="space-y-7">
-      {/* Anti-robots */}
+      {/* Anti-robots : honeypot + horodatage (piège temporel) */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      <input type="hidden" name="ts" value={ts} />
 
       {/* --- Votre séjour --- */}
       <fieldset className="space-y-4">

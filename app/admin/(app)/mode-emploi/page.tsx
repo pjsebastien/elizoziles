@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   AlertTriangle, Settings, LayoutList, Check, X, FileText, Image as ImageIcon,
-  CalendarDays, CalendarCheck, BedDouble, Star, Mail, ClipboardList, ArrowRight, ListOrdered,
+  CalendarDays, CalendarCheck, BedDouble, Star, Mail, ClipboardList, ArrowRight, ListOrdered, Contrast,
 } from "lucide-react";
 import { getSettings } from "@/lib/data";
 
@@ -14,6 +14,7 @@ const SUMMARY = [
   "Bloquer des dates",
   "Modifier un texte du site",
   "Changer une photo",
+  "Régler la photo d'accueil et son ombrage",
   "Modifier les tarifs et les chambres",
   "Gérer les avis",
   "Répondre aux messages",
@@ -148,22 +149,32 @@ export default async function ModeEmploiPage() {
           </p>
         </Step>
 
-        <Step n={6} icon={<BedDouble size={20} />} title="Modifier les tarifs et les chambres" href="/admin/chambres" linkLabel="Modifier les chambres">
+        <Step n={6} icon={<Contrast size={20} />} title="Régler la photo d'accueil et son ombrage" href="/admin/parametres" linkLabel="Ouvrir les Paramètres">
+          <p>Sur la photo d'accueil, un léger <strong>voile foncé</strong> (l'ombrage) est posé pour que le titre blanc reste lisible, même quand la photo est claire.</p>
+          <p>Dans <strong>Paramètres → Photo d'accueil</strong>, vous le réglez avec un <strong>aperçu en direct</strong> :</p>
+          <ul className="ml-1 space-y-1">
+            <li>• un <strong>curseur d'assombrissement</strong> : vers la gauche la photo est plus claire, vers la droite le texte ressort mieux ;</li>
+            <li>• une <strong>couleur d'ombrage</strong> (sombre, gris, bleu nuit ou chaud).</li>
+          </ul>
+          <p>Pratique si vous changez la photo d'accueil : réglez l'ombrage pour que ce soit à la fois joli et lisible, puis <strong>Enregistrez</strong>.</p>
+        </Step>
+
+        <Step n={7} icon={<BedDouble size={20} />} title="Modifier les tarifs et les chambres" href="/admin/chambres" linkLabel="Modifier les chambres">
           <p>Dans <strong>Chambres &amp; tarifs</strong>, touchez une chambre pour l'ouvrir. Vous pouvez changer son nom,
           sa description, ses tarifs, le nombre de lits du dortoir, etc. Enregistrez et c'est en ligne.</p>
         </Step>
 
-        <Step n={7} icon={<Star size={20} />} title="Gérer les avis" href="/admin/avis" linkLabel="Gérer les avis">
+        <Step n={8} icon={<Star size={20} />} title="Gérer les avis" href="/admin/avis" linkLabel="Gérer les avis">
           <p>Dans <strong>Avis</strong>, ajoutez de nouveaux avis clients, modifiez-les ou masquez-les. Les notes
           globales (Google, Tripadvisor) se changent dans Paramètres.</p>
         </Step>
 
-        <Step n={8} icon={<Mail size={20} />} title="Répondre aux messages" href="/admin/messages" linkLabel="Voir les messages">
+        <Step n={9} icon={<Mail size={20} />} title="Répondre aux messages" href="/admin/messages" linkLabel="Voir les messages">
           <p>Les messages du formulaire de contact arrivent dans <strong>Messages</strong> (et par e-mail). Appuyez sur
           <strong> Répondre</strong> pour répondre directement depuis votre boîte mail.</p>
         </Step>
 
-        <Step n={9} icon={<ClipboardList size={20} />} title="Noter une remarque" href="/admin/remarques" linkLabel="Ouvrir les remarques">
+        <Step n={10} icon={<ClipboardList size={20} />} title="Noter une remarque" href="/admin/remarques" linkLabel="Ouvrir les remarques">
           <p>Un souci sur le site, une idée, quelque chose à corriger ? Notez-le dans <strong>Remarques</strong>.</p>
           <p>Vos remarques restent enregistrées là, bien au calme, pour qu'on les voie et qu'on les traite ensemble sans rien oublier.</p>
         </Step>

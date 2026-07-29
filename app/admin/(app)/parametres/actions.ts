@@ -11,6 +11,7 @@ const KEYS = [
   "checkin_time", "checkout_time", "facebook_url", "instagram_url",
   "google_rating", "google_count", "google_url", "tripadvisor_rating", "tripadvisor_count", "tripadvisor_url",
   "tourist_tax", "deposit_rule",
+  "hero_overlay", "hero_overlay_color",
 ];
 
 export async function saveSettings(_prev: SaveState, formData: FormData): Promise<SaveState> {

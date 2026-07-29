@@ -13,6 +13,9 @@ export async function submitContact(
 ): Promise<ContactState> {
   // Anti-robots : champ piège rempli => on renvoie un faux succès (silencieux).
   if ((formData.get("website") as string)?.length) return { status: "success" };
+  // Piège temporel : un envoi en moins de 2,5 s = robot.
+  const ts = Number(formData.get("ts"));
+  if (ts && Date.now() - ts < 2500) return { status: "success" };
 
   const parsed = contactSchema.safeParse({
     name: formData.get("name"),
@@ -25,6 +28,9 @@ export async function submitContact(
   }
 
   const { name, email, message } = parsed.data;
+
+  // Anti-spam : un message bourré de liens = spam (silencieux).
+  if ((message.match(/https?:\/\//gi) || []).length >= 4) return { status: "success" };
 
   // 1) On enregistre TOUJOURS le message (filet de sécurité, jamais perdu).
   try {

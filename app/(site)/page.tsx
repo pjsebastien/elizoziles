@@ -16,6 +16,7 @@ import { Lambrequin } from "@/components/Lambrequin";
 import { SmartImage } from "@/components/SmartImage";
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/Reviews";
+import { heroOverlayGradients } from "@/lib/hero-overlay";
 
 export const metadata: Metadata = {
   description:
@@ -57,6 +58,7 @@ export default async function HomePage() {
   const introPhoto = photos.find((p) => p.category === "intro");
   const roomPhoto = (roomId: number) => photos.find((p) => p.roomId === roomId) || null;
   const roomOptions = rooms.map((r) => ({ slug: r.slug, name: r.name, subtitle: r.subtitle }));
+  const heroOverlay = heroOverlayGradients(s.hero_overlay, s.hero_overlay_color);
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
   const prices = rooms.map((r) => r.priceNight1p).filter((p) => p > 0);
@@ -131,21 +133,9 @@ export default async function HomePage() {
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-[#173a34] via-[#1c5049] to-[#0e6b63]" />
         )}
-        {/* Assombrissement pour la lisibilité du texte (dégradé rgba explicite = fiable) */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(15,11,7,0.92) 0%, rgba(15,11,7,0.74) 45%, rgba(15,11,7,0.60) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to right, rgba(15,11,7,0.55) 0%, rgba(15,11,7,0.15) 55%, rgba(15,11,7,0) 100%)",
-          }}
-        />
+        {/* Assombrissement (réglable depuis le back-office : intensité + couleur). */}
+        <div className="absolute inset-0" style={{ background: heroOverlay.vertical }} />
+        <div className="absolute inset-0" style={{ background: heroOverlay.horizontal }} />
 
         <div className="relative z-10 u-container py-24">
           <div className="max-w-2xl">

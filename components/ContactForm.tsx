@@ -1,5 +1,5 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { Send, Loader2, CheckCircle2 } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/(site)/contact/actions";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,8 @@ export function ContactForm() {
   const [state, formAction, pending] = useActionState<ContactState, FormData>(submitContact, {
     status: "idle",
   });
+  const [ts, setTs] = useState(0);
+  useEffect(() => setTs(Date.now()), []);
 
   if (state.status === "success") {
     return (
@@ -24,6 +26,7 @@ export function ContactForm() {
   return (
     <form action={formAction} className="space-y-4">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      <input type="hidden" name="ts" value={ts} />
       <div>
         <label className="label" htmlFor="name">Votre nom</label>
         <input id="name" name="name" required maxLength={120} className="input" autoComplete="name" />

@@ -3,6 +3,7 @@ import { useActionState } from "react";
 import { saveSettings } from "@/app/admin/(app)/parametres/actions";
 import type { SaveState } from "@/lib/admin-types";
 import { SaveBar } from "./SaveBar";
+import { HeroOverlayField } from "./HeroOverlayField";
 import { cn } from "@/lib/utils";
 
 function Field({
@@ -32,7 +33,7 @@ function Section({
   );
 }
 
-export function SettingsForm({ s }: { s: Record<string, string> }) {
+export function SettingsForm({ s, heroImage }: { s: Record<string, string>; heroImage?: string }) {
   const [state, action, pending] = useActionState<SaveState, FormData>(saveSettings, {});
   return (
     <form action={action} className="space-y-6">
@@ -52,6 +53,10 @@ export function SettingsForm({ s }: { s: Record<string, string> }) {
           className="input"
         />
       </section>
+
+      <Section title="Photo d'accueil" desc="Réglez l'ombrage (le voile foncé posé sur la photo) pour que les textes restent bien lisibles. L'aperçu se met à jour en direct." cols={1}>
+        <HeroOverlayField image={heroImage} strength={s.hero_overlay} color={s.hero_overlay_color} />
+      </Section>
 
       <Section title="Coordonnées" desc="Affichées sur le site.">
         <Field name="phone_mobile" label="Téléphone mobile" defaultValue={s.phone_mobile} />

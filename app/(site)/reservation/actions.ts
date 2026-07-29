@@ -32,6 +32,9 @@ export async function submitReservation(
   if ((formData.get("website") as string)?.length) {
     return { status: "success" }; // on fait comme si (silencieux)
   }
+  // Piège temporel : un formulaire rempli en moins de 2,5 s = robot.
+  const ts = Number(formData.get("ts"));
+  if (ts && Date.now() - ts < 2500) return { status: "success" };
 
   const parsed = reservationSchema.safeParse({
     roomSlug: formData.get("roomSlug"),
