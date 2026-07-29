@@ -111,7 +111,7 @@ export function AdminShell({
       )}
 
       {/* Sidebar (bureau) */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-kaz p-4 md:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-y-auto border-r border-line bg-kaz p-4 md:flex">
         <Link href="/admin" className="mb-6 px-2 font-display text-xl leading-tight">
           Éliz'O <span className="text-flamboyant">Z'Îles</span>
           <span className="mt-0.5 block font-sans text-xs font-normal text-vanille">Espace de gestion</span>
