@@ -1,5 +1,6 @@
 import { getSettings, getAllPhotos } from "@/lib/data";
 import { SettingsForm } from "@/components/admin/SettingsForm";
+import { PasswordForm } from "@/components/admin/PasswordForm";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,7 @@ export default async function ParametresPage() {
         <p className="mt-1 text-vanille">Vos coordonnées et l'adresse qui reçoit les demandes.</p>
       </header>
       <SettingsForm s={s} heroImage={heroImage} />
+      <PasswordForm />
     </div>
   );
 }

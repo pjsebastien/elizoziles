@@ -186,6 +186,7 @@ export default async function ModeEmploiPage() {
       </div>
 
       <p className="rounded-xl bg-sab p-4 text-center text-sm text-vanille">
+        Vous pouvez changer votre <strong>mot de passe</strong> quand vous voulez dans <strong>Paramètres</strong>.<br />
         Une question qui n'est pas ici ? Notez-la dans Remarques, on la verra ensemble.
       </p>
     </div>

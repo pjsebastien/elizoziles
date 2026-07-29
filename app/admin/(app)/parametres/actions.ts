@@ -1,7 +1,7 @@
 "use server";
 
 import { getDb, settings } from "@/lib/db";
-import { isAuthenticated } from "@/lib/auth";
+import { isAuthenticated, verifyPassword, hashPassword } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import type { SaveState } from "@/lib/admin-types";
 
@@ -31,4 +31,25 @@ export async function saveSettings(_prev: SaveState, formData: FormData): Promis
   } catch {
     return { error: "Une erreur est survenue à l'enregistrement." };
   }
+}
+
+/** Elise change elle-même son mot de passe (remplace celui d'origine, stocké chiffré en base). */
+export async function changePassword(_prev: SaveState, formData: FormData): Promise<SaveState> {
+  if (!(await isAuthenticated())) return { error: "Non autorisé" };
+  const current = String(formData.get("current") || "");
+  const next = String(formData.get("next") || "");
+  const confirm = String(formData.get("confirm") || "");
+  if (!(await verifyPassword(current))) return { error: "Le mot de passe actuel est incorrect." };
+  if (next.length < 6) return { error: "Le nouveau mot de passe doit faire au moins 6 caractères." };
+  if (next !== confirm) return { error: "Les deux nouveaux mots de passe ne sont pas identiques." };
+  const hash = hashPassword(next);
+  try {
+    await getDb()
+      .insert(settings)
+      .values({ key: "admin_password_hash", value: hash })
+      .onConflictDoUpdate({ target: settings.key, set: { value: hash } });
+  } catch {
+    return { error: "Une erreur est survenue à l'enregistrement." };
+  }
+  return { ok: true };
 }
