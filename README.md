@@ -18,8 +18,8 @@ npm install
 npm run dev
 ```
 
-Le site est sur http://localhost:3000 (ou 3002 si le 3000 est déjà pris).
-Back-office : http://localhost:3000/admin (mot de passe : voir `ADMIN_PASSWORD` dans `.env.local`).
+Le site est sur http://localhost:3210 (port 3000 volontairement évité).
+Back-office : http://localhost:3210/admin (mot de passe : voir `ADMIN_PASSWORD` dans `.env.local`).
 
 ### Scripts utiles
 

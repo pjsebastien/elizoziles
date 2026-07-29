@@ -4,9 +4,9 @@
   "private": true,
   "description": "Site vitrine + reservation + back-office de l'auberge de jeunesse Eliz'O Z'Iles (Piton Saint-Leu, La Reunion)",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3210",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3210",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.mts",

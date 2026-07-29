@@ -6,7 +6,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { eq, inArray } from "drizzle-orm";
 import { rooms, reservationRequests, blockedPeriods } from "../lib/db/schema";
 
-const BASE = process.env.SMOKE_BASE_URL || "http://localhost:3000";
+const BASE = process.env.SMOKE_BASE_URL || "http://localhost:3210";
 const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL!;
 const sql = postgres(url, { max: 1, ssl: "require" });
 const db = drizzle(sql, { schema: { rooms, reservationRequests, blockedPeriods } });
